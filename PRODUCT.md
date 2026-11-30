@@ -16,11 +16,11 @@ Industrial pipefitters, steamfitters and pipe welders, and their apprentices, mo
 
 ## Product Purpose
 
-The free website of Spoolhand, a pay-once iPhone and iPad calculator and reference for pipefitters ($19.99, no subscription, works offline). The site gives away two calculators (simple/45° offset and rolling offset) and a butt-weld elbow takeout chart, with the same numbers and sources as the app, and leads visitors to the App Store. It also hosts the app's privacy policy and support page. Success: visitors who find a calculator through search get a correct answer fast, and some of them buy the app.
+The free website of Spoolhand, an iPhone and iPad calculator and reference for pipefitters: free to download since 1.1 (the trade calculator, simple offsets, the pipe table and saved jobs), with one Spoolhand Pro purchase for the rest ($19.99 once, no subscription, works offline). The site gives away two calculators (simple/45° offset and rolling offset) and a butt-weld elbow takeout chart, with the same numbers and sources as the app, and leads visitors to the App Store. It also hosts the app's privacy policy and support page. Success: visitors who find a calculator through search get a correct answer fast, and some of them install the app and buy Spoolhand Pro.
 
 ## Positioning
 
-Every reference dimension comes from at least two independent published catalogs and shows where it came from; calculated values show their steps. The site's calculators are the app's own math, checked against the app's golden vectors for those two calculators (415 cases) and the handheld calculator guide's published worked examples. One purchase replaces a subscription calculator and a separate reference app. Competing 2026 apps also pitch "pay once, offline"; Spoolhand's difference is showing where each value comes from and how the math is checked.
+Every reference dimension comes from at least two independent published catalogs and shows where it came from; calculated values show their steps. The site's calculators are the app's own math, checked against the app's golden vectors for those two calculators (415 cases) and the handheld calculator guide's published worked examples. One Pro purchase replaces a subscription calculator and a separate reference app. Competing 2026 apps also pitch "pay once, offline"; Spoolhand's difference is showing where each value comes from and how the math is checked.
 
 ## Operating Context
 
@@ -40,9 +40,9 @@ Every reference dimension comes from at least two independent published catalogs
 
 ## Brand Commitments
 
-- Name: Spoolhand; store name "Spoolhand: Pipefitter Calc".
+- Name: Spoolhand; store name "Spoolhand: Pipefitter Tools" (since 1.1).
 - The app's "Blue Book" design system (`~/Code/pipefitter/design/design-system.md`) is binding for the site: warm paper, ink, safety yellow used only for the result and the current pipe; the app icon is the S-shaped offset of two elbows (`~/Code/pipefitter/design/icon/`).
-- Voice: plain, the fitter's words, no hype; "pay once" and "no subscription" stated plainly.
+- Voice: plain, the fitter's words, no hype; "free to download", "one purchase for Pro" and "no subscription" stated plainly.
 
 ## Evidence on Hand
 

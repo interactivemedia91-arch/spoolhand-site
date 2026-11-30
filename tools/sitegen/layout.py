@@ -5,8 +5,9 @@ from html import escape
 
 SITE = "https://spoolhand.app"
 EMAIL = "hello@spoolhand.app"
-STORE_NAME = "Spoolhand: Pipefitter Calc"
-PRICE = "$19.99"
+STORE_NAME = "Spoolhand: Pipefitter Tools"
+# Since 1.1 the app is free to download; this is the one-time price of Spoolhand Pro.
+PRO_PRICE = "$19.99"
 DISCLAIMER = "Verify critical dimensions against the current standard before fabrication."
 
 # Set at release (plan Task 10): the App Store page and the provider token, so the button links
@@ -24,10 +25,10 @@ def store_button(page: str, extra_class: str = "") -> str:
     cls = f"store {extra_class}".strip()
     if APP_STORE_URL is None:
         return (f'<p class="{cls} store-soon"><span class="store-line">Coming soon to the App Store</span>'
-                f'<span class="store-sub">{PRICE} once · iPhone and iPad</span></p>')
+                f'<span class="store-sub">Free · iPhone and iPad</span></p>')
     query = f"?pt={PROVIDER_TOKEN}&ct=site-{page}&mt=8" if PROVIDER_TOKEN else ""
     return (f'<a class="{cls}" href="{esc(APP_STORE_URL + query)}"><span class="store-line">Get it on the App Store</span>'
-            f'<span class="store-sub">{PRICE} once · iPhone and iPad</span></a>')
+            f'<span class="store-sub">Free · iPhone and iPad</span></a>')
 
 
 NAV = [

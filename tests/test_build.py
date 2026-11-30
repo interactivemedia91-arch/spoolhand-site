@@ -121,6 +121,22 @@ class BuiltSite(unittest.TestCase):
                 with self.subTest(page=name):
                     self.assertIn("@type", json.loads(block))
 
+    def test_free_download_with_spoolhand_pro(self):                    # 1.1: free app, one Pro purchase
+        for name in PAGES[:4]:
+            with self.subTest(page=name):
+                html = self.html[name]
+                self.assertIn("Free · iPhone and iPad", html)
+                self.assertIn("Spoolhand Pro", html)
+                self.assertIn("$19.99 once", html)
+        for name, html in self.html.items():
+            with self.subTest(page=name):
+                for old in ("$19.99 once · iPhone", "Pay once.", '<h2 id="price">$19.99, once.</h2>', "Buy it once", "download it again at no charge"):
+                    self.assertNotIn(old, html)
+        app_ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html["index.html"], re.S).group(1))
+        self.assertEqual(app_ld["offers"]["price"], "0")
+        self.assertEqual(app_ld["name"], "Spoolhand: Pipefitter Tools")
+        self.assertIn("Restore Purchases", self.html["support/index.html"])
+
     def test_disclaimer_on_reference_pages(self):
         for name in PAGES[1:4]:
             self.assertIn("Verify critical dimensions against the current standard before fabrication.", self.html[name])

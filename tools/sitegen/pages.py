@@ -3,7 +3,7 @@
 import math
 
 from .calculator import calculator
-from .layout import DISCLAIMER, EMAIL, PRICE, SITE, STORE_NAME, esc, source_list, store_button
+from .layout import DISCLAIMER, EMAIL, PRO_PRICE, SITE, STORE_NAME, esc, source_list, store_button
 
 PUBLISHER = {"@type": "Organization", "name": "Interactive Media"}
 
@@ -128,7 +128,7 @@ def offset_page(data: dict, reference: dict) -> dict:
   </section>
   <p class="related">Also free: the <a href="/rolling-offset-calculator/">rolling offset calculator</a> and the <a href="/elbow-takeout-chart/">elbow takeout chart</a>.</p>
 </div>
-<div class="wrap">{app_block("offset", f"The app does this offline, saves it to a job and prints a cut sheet, and adds rolling offsets, laterals, miters, saddles and the fitting tables. {PRICE} once, no subscription.")}</div>"""
+<div class="wrap">{app_block("offset", f"The free app does this offline and saves it to a job. Spoolhand Pro adds PDF cut sheets, rolling offsets, laterals, miters, saddles and the fitting tables: {PRO_PRICE} once, no subscription.")}</div>"""
     return {
         "path": "/pipe-offset-calculator/",
         "title": "Pipe offset calculator: travel, run and cut length | Spoolhand",
@@ -190,7 +190,7 @@ def rolling_page(data: dict, reference: dict) -> dict:
   </section>
   <p class="related">Also free: the <a href="/pipe-offset-calculator/">pipe offset calculator</a> and the <a href="/elbow-takeout-chart/">elbow takeout chart</a>.</p>
 </div>
-<div class="wrap">{app_block("rolling", f"The app does this offline, saves it to a job and prints a cut sheet, and adds parallel offsets, laterals, miters, saddles and the fitting tables. {PRICE} once, no subscription.")}</div>"""
+<div class="wrap">{app_block("rolling", f"Spoolhand Pro does this in the app, offline, saves it to a job and prints a cut sheet, and adds parallel offsets, laterals, miters, saddles and the fitting tables. The app is free to download; Pro is {PRO_PRICE} once, no subscription.")}</div>"""
     return {
         "path": "/rolling-offset-calculator/",
         "title": "Rolling offset calculator: true offset, travel and cut | Spoolhand",
@@ -292,7 +292,7 @@ def chart_page(data: dict, reference: dict, chart_text: dict) -> dict:
   </section>
   <p class="related">Use these takeouts in the <a href="/pipe-offset-calculator/">pipe offset calculator</a> or the <a href="/rolling-offset-calculator/">rolling offset calculator</a>.</p>
 </div>
-<div class="wrap">{app_block("chart", f"The app carries this chart and eleven more (pipe, tees, reducers, caps, stub ends, socket-weld and threaded fittings, NPT, flanges with bolting), every value with its catalogs, offline. {PRICE} once, no subscription.")}</div>"""
+<div class="wrap">{app_block("chart", f"The app carries this chart and eleven more (pipe, tees, reducers, caps, stub ends, socket-weld and threaded fittings, NPT, flanges with bolting), every value with its catalogs, offline. The pipe table is free; Spoolhand Pro unlocks the others, {PRO_PRICE} once, no subscription.")}</div>"""
     return {
         "path": "/elbow-takeout-chart/",
         "title": "Butt-weld elbow takeout chart, 1/2\" to 48\" | Spoolhand",
@@ -333,11 +333,11 @@ def home_page(data: dict, reference: dict) -> dict:
         for key, href, name, line in tool_rows
     )
     description = (f"Spoolhand is a pipefitter's calculator for iPhone and iPad: offsets, rolling offsets, takeouts, "
-                   f"flange bolting and fitting tables, every reference dimension traced to its catalogs. Works offline. {PRICE} once.")
+                   f"flange bolting and fitting tables, every reference dimension traced to its catalogs. Works offline. Free; Spoolhand Pro is {PRO_PRICE} once.")
     main = f"""<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <h1>The pipefitter's calculator. <span class="nowrap">Pay once.</span></h1>
+      <h1>The pipefitter's calculator. <span class="nowrap">No subscription.</span></h1>
       <p class="lede">Cut lengths for offsets and rolling offsets, takeouts, flange bolting and fittings, on iPhone and iPad. Every reference dimension shows the catalogs it came from, and it all works with no signal.</p>
       {store_button("home", "store-large")}
       <p class="hero-try"><a href="/pipe-offset-calculator/">Try the offset calculator free</a></p>
@@ -395,15 +395,15 @@ def home_page(data: dict, reference: dict) -> dict:
   </div>
 </section>
 <section class="wrap close" id="app" aria-labelledby="price">
-  <h2 id="price">{PRICE}, once.</h2>
-  <p>No subscription, no account, no ads. Buy it once and it's yours on your iPhone and iPad.</p>
+  <h2 id="price">Free. <span class="nowrap">Spoolhand Pro</span> is {PRO_PRICE}, once.</h2>
+  <p>No subscription, no account, no ads. The calculator, simple offsets and the pipe table are free; one purchase unlocks the rest on your iPhone and iPad.</p>
   {store_button("home-close", "store-large")}
 </section>"""
     app_ld = {
         "@context": "https://schema.org", "@type": "SoftwareApplication", "name": STORE_NAME, "url": SITE + "/",
         "description": description, "applicationCategory": "UtilitiesApplication", "operatingSystem": "iOS 18 or later",
         "image": SITE + "/static/img/icon-512.png", "publisher": PUBLISHER,
-        "offers": {"@type": "Offer", "price": PRICE.lstrip("$"), "priceCurrency": "USD"},
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
     }
     return {
         "path": "/", "title": "Spoolhand: pipefitter's calculator for iPhone and iPad", "description": description,
@@ -443,7 +443,7 @@ def support_page() -> dict:
   <h2>A number looks wrong</h2>
   <p>Use Report a wrong number in the app: it's in Settings, in a calculation's menu and on every table row, and it fills in the values and the data edition for you. Or email us the size, the value and the source you checked. We check it against the catalogs and fix confirmed errors in an update.</p>
   <h2>On another iPhone or iPad</h2>
-  <p>Spoolhand is a one-time purchase. On another device signed in with the same Apple Account, find it in the App Store under your purchases and download it again at no charge.</p>
+  <p>Spoolhand Pro is a one-time purchase. On another device signed in with the same Apple Account, open Settings > Restore Purchases.</p>
   <h2>Requirements</h2>
   <p>iPhone or iPad with iOS 18 or later. Everything works offline: the tables and the math are on the device.</p>
   <h2>Your jobs</h2>
