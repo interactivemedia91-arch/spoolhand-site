@@ -16,11 +16,20 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import build  # noqa: E402
+from sitegen.layout import PRO_PRICE  # noqa: E402
 
 TRADEMARKS = ["Weldolet", "Sockolet", "Thredolet", "Victaulic", "Pipe Trades Pro", "Blue Book",
               "Calculated Industries", "PipeSnap", "FitterMaster", "PipeBase"]
 PAGES = ["index.html", "pipe-offset-calculator/index.html", "rolling-offset-calculator/index.html",
          "elbow-takeout-chart/index.html", "privacy/index.html", "support/index.html", "404.html"]
+
+
+def copy_sentences(html: str, headings: bool = True) -> list[str]:
+    """The page's words (text, JSON-LD and meta descriptions), split into sentences."""
+    meta = " ".join(re.findall(r'<meta [^>]*content="([^"]*)"', html))
+    text = html if headings else re.sub(r"<h[1-6][^>]*>.*?</h[1-6]>", " ", html, flags=re.S)
+    text = htmllib.unescape(re.sub(r"<[^>]+>", " ", text) + " " + meta)
+    return re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", text))
 
 
 def fraction_text(inches: float) -> str:
@@ -122,17 +131,27 @@ class BuiltSite(unittest.TestCase):
                     self.assertIn("@type", json.loads(block))
 
     def test_free_download_with_spoolhand_pro(self):                    # 1.1: free app, one Pro purchase
+        closing = {"index.html": r'<section class="wrap close" id="app".*?</section>'}
         for name in PAGES[:4]:
             with self.subTest(page=name):
                 html = self.html[name]
-                self.assertIn("Free · iPhone and iPad", html)
-                self.assertIn("Spoolhand Pro", html)
-                self.assertIn("$19.99 once", html)
+                self.assertEqual(set(re.findall(r'class="store-sub">([^<]*)<', html)), {"Free · iPhone and iPad"})
+                section = re.search(closing.get(name, r'<section class="app-block".*?</section>'), html, re.S).group(0)
+                self.assertIn("Spoolhand Pro", section)
+                self.assertIn(f"{PRO_PRICE} once", htmllib.unescape(re.sub(r"<[^>]+>", "", section)).replace(",", ""))
+        paid = re.compile(r"\bpay[- ]once\b|\bno in-app purchases?\b|\bpaid ?up[- ]?front\b|\bpaid app\b|\bbuy it\b"
+                          r"|download it again at no charge", re.I)
         for name, html in self.html.items():
             with self.subTest(page=name):
-                for old in ("$19.99 once · iPhone", "Pay once.", '<h2 id="price">$19.99, once.</h2>', "Buy it once", "download it again at no charge"):
-                    self.assertNotIn(old, html)
-        app_ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html["index.html"], re.S).group(1))
+                for sentence in copy_sentences(html):
+                    self.assertIsNone(paid.search(sentence), sentence)
+                if name == "privacy/index.html":
+                    continue
+                for sentence in copy_sentences(html, headings=False):  # a heading names it; the sentence says Pro
+                    if re.search(r"cut sheet", sentence, re.I):
+                        self.assertIn("Pro", sentence)                   # sharing a cut sheet is a Pro feature
+        blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.html["index.html"], re.S)]
+        [app_ld] = [b for b in blocks if b.get("@type") == "SoftwareApplication"]
         self.assertEqual(app_ld["offers"]["price"], "0")
         self.assertEqual(app_ld["name"], "Spoolhand: Pipefitter Tools")
         self.assertIn("Restore Purchases", self.html["support/index.html"])

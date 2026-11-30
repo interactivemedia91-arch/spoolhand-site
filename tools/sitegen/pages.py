@@ -292,7 +292,7 @@ def chart_page(data: dict, reference: dict, chart_text: dict) -> dict:
   </section>
   <p class="related">Use these takeouts in the <a href="/pipe-offset-calculator/">pipe offset calculator</a> or the <a href="/rolling-offset-calculator/">rolling offset calculator</a>.</p>
 </div>
-<div class="wrap">{app_block("chart", f"The app carries this chart and eleven more (pipe, tees, reducers, caps, stub ends, socket-weld and threaded fittings, NPT, flanges with bolting), every value with its catalogs, offline. The pipe table is free; Spoolhand Pro unlocks the others, {PRO_PRICE} once, no subscription.")}</div>"""
+<div class="wrap">{app_block("chart", f"The app carries this chart and eleven more (pipe, tees, reducers, caps, stub ends, socket-weld and threaded fittings, NPT, flanges with bolting), every value with its catalogs, offline. This chart and the other tables come with Spoolhand Pro; the pipe table is free. {PRO_PRICE} once, no subscription.")}</div>"""
     return {
         "path": "/elbow-takeout-chart/",
         "title": "Butt-weld elbow takeout chart, 1/2\" to 48\" | Spoolhand",
@@ -358,7 +358,7 @@ def home_page(data: dict, reference: dict) -> dict:
   <div class="feature">
     <div class="feature-text">
       <h3>Jobs and cut sheets</h3>
-      <p>Save calculations to a job, reopen and change them later, and share a PDF cut sheet with the drawing and every step, letter or A4.</p>
+      <p>Save calculations to a job and reopen and change them later. With Spoolhand Pro, share a PDF cut sheet with the drawing and every step, letter or A4.</p>
     </div>
     <img class="feature-shot" src="/static/img/cut-sheet.webp" width="1000" height="936" loading="lazy"
       alt="A Spoolhand cut sheet: a job with three calculations, the first drawn with its offset, angle and run, the cut length in yellow and the steps.">
@@ -366,7 +366,7 @@ def home_page(data: dict, reference: dict) -> dict:
   <div class="feature feature-flip">
     <div class="feature-text">
       <h3>Reference tables, with their sources</h3>
-      <p>Pipe dimensions and weights; butt-weld elbows, tees, reducing tees, reducers, caps and stub ends; forged socket-weld and threaded fittings; malleable-iron fittings; NPT threads; and flanges with their bolting and tightening order. Fractions or decimals, inches or millimeters.</p>
+      <p>Pipe dimensions and weights are free. Spoolhand Pro adds butt-weld elbows, tees, reducing tees, reducers, caps and stub ends; forged socket-weld and threaded fittings; malleable-iron fittings; NPT threads; and flanges with their bolting and tightening order. Fractions or decimals, inches or millimeters.</p>
     </div>
     <img class="feature-shot phone" src="/static/img/app-flange.webp" width="360" height="463" loading="lazy"
       alt="Spoolhand's flange table: a 2-inch Class 300 weld neck flange with its dimensions and bolting, each group marked ASME B16.5 and its number of catalogs.">
@@ -374,7 +374,7 @@ def home_page(data: dict, reference: dict) -> dict:
   <div class="feature-plain">
     <div>
       <h3>Layout tools</h3>
-      <p>Each one starts from your pipe: size, schedule, fitting and gap. Every answer shows its steps and where its takeouts came from.</p>
+      <p>Each one starts from your pipe: size, schedule, fitting and gap. Every answer shows its steps and where its takeouts came from. Simple offset and fixed-dimension offset are free; Spoolhand Pro adds the other ten.</p>
       <ul class="tool-list">{tools}</ul>
     </div>
     <div>
@@ -417,11 +417,11 @@ def home_page(data: dict, reference: dict) -> dict:
 def privacy_page() -> dict:
     main = f"""<div class="wrap prose page-head">
   <h1>Privacy</h1>
-  <p class="lede">Spoolhand collects nothing about you. This page covers the app and this website. Updated 19 November 2026.</p>
+  <p class="lede">Spoolhand collects nothing about you. This page covers the app and this website. Updated 30 November 2026.</p>
   <h2>The app</h2>
   <p>No account, no analytics, no ads, no tracking. Your jobs and settings stay on your device and in your own device backups. A cut sheet or a report leaves the device only when you send it, through the share sheet or Mail, to whoever you choose.</p>
-  <h2>Buying it</h2>
-  <p>Apple handles the purchase. We don't receive your payment details.</p>
+  <h2>Buying Spoolhand Pro</h2>
+  <p>Apple handles the in-app purchase; we don't receive your payment details. The app asks Apple whether Pro is unlocked.</p>
   <h2>Email</h2>
   <p>If you write to <a href="mailto:{EMAIL}">{EMAIL}</a>, we use your message and address only to answer you, and keep them in our mailbox while we help you. We don't add you to any list or share them.</p>
   <h2>This website</h2>
@@ -447,11 +447,11 @@ def support_page() -> dict:
   <h2>Requirements</h2>
   <p>iPhone or iPad with iOS 18 or later. Everything works offline: the tables and the math are on the device.</p>
   <h2>Your jobs</h2>
-  <p>Jobs are stored on the device and included in your device backups. To keep a copy elsewhere, share a job's cut sheet as a PDF.</p>
+  <p>Jobs are stored on the device and included in your device backups. With Spoolhand Pro you can also keep a copy elsewhere: share a job's cut sheet as a PDF.</p>
   <p class="disclaimer">{DISCLAIMER}</p>
 </div>"""
     return {"path": "/support/", "title": "Support | Spoolhand",
-            "description": f"Help with Spoolhand: report a wrong number, reinstall on another device, requirements. Email {EMAIL}.",
+            "description": f"Help with Spoolhand: report a wrong number, restore Spoolhand Pro on another device, requirements. Email {EMAIL}.",
             "main": main, "jsonld": [], "scripts": ()}
 
 
