@@ -153,7 +153,7 @@ class BuiltSite(unittest.TestCase):
         blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.html["index.html"], re.S)]
         [app_ld] = [b for b in blocks if b.get("@type") == "SoftwareApplication"]
         self.assertEqual(app_ld["offers"]["price"], "0")
-        self.assertEqual(app_ld["name"], "Spoolhand: Pipefitter Tools")
+        self.assertEqual(app_ld["name"], "Spool: Pipefitter Calculator")
         self.assertIn("Restore Purchases", self.html["support/index.html"])
 
     def test_disclaimer_on_reference_pages(self):

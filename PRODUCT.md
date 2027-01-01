@@ -40,7 +40,7 @@ Every reference dimension comes from at least two independent published catalogs
 
 ## Brand Commitments
 
-- Name: Spoolhand; store name "Spoolhand: Pipefitter Tools" (since 1.1).
+- Name: Spoolhand; store name "Spool: Pipefitter Calculator" (since 1.2).
 - The app's "Blue Book" design system (`~/Code/pipefitter/design/design-system.md`) is binding for the site: warm paper, ink, safety yellow used only for the result and the current pipe; the app icon is the S-shaped offset of two elbows (`~/Code/pipefitter/design/icon/`).
 - Voice: plain, the fitter's words, no hype; "free to download", "one purchase for Pro" and "no subscription" stated plainly.
 

@@ -5,7 +5,7 @@ from html import escape
 
 SITE = "https://spoolhand.app"
 EMAIL = "hello@spoolhand.app"
-STORE_NAME = "Spoolhand: Pipefitter Tools"
+STORE_NAME = "Spool: Pipefitter Calculator"
 # Since 1.1 the app is free to download; this is the one-time price of Spoolhand Pro.
 PRO_PRICE = "$19.99"
 DISCLAIMER = "Verify critical dimensions against the current standard before fabrication."
